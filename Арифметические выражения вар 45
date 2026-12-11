@@ -1,0 +1,51 @@
+.data
+
+b dw 1
+
+c dd 1
+
+a dd 10
+
+.data?
+
+t dd ?
+
+.code
+
+main PROC 
+
+	xor eax, eax
+
+	mov eax,2
+
+	imul c
+
+	add eax, a
+
+	sub eax, 21
+
+	mov t, eax
+
+	mov eax, c
+
+	mov bl, a
+
+	div bl
+
+	imul eax, b
+
+	add eax, 1
+
+	mov ebx,eax
+
+	mov eax,t
+
+	cdq
+
+	idiv ebx
+
+ret
+
+main ENDP
+
+END
