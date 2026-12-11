@@ -1,0 +1,32 @@
+.data
+a dd 25
+b dd 25
+.code
+main proc
+begin_if:
+	mov eax,a
+	cmp eax,b
+	je do_if
+	jg end_if
+	mov eax,a
+	sub eax,b
+	mov ebx,b
+	mov edx,eax
+	shr edx, 16
+	idiv ebx
+	movzx eax,ax
+	ret
+do_if:
+	mov eax,455
+	ret
+end_if:
+	mov eax,b
+	mov ebx,a
+	mov edx,eax
+	shr edx, 16
+	idiv ebx
+	movzx eax,ax
+	add eax,8
+	ret
+main endp
+end
